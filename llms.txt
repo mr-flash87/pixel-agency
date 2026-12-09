@@ -1,0 +1,26 @@
+# Pixel Agency
+
+> Pixel Agency est une agence de création de site web pas cher basée à Ouagadougou (Burkina Faso). Elle crée des sites vitrines, des boutiques en ligne et des outils IA pour les entrepreneurs du Burkina Faso et de l'Afrique francophone, dès 20 000 FCFA, livrés en 72 heures, avec paiement Orange Money ou Moov Money.
+
+## Offres et prix (offre de lancement)
+
+- Pack Starter, 20 000 FCFA : une page pro avec bouton WhatsApp, adaptée au téléphone, livrée en 72 h.
+- Pack Business, 40 000 FCFA : site vitrine de 3 à 5 pages (Accueil, Services, À propos, Contact), formulaire de contact, Google Maps et réseaux sociaux, 2 séries de modifications.
+- Pack Boutique, 70 000 FCFA : boutique en ligne jusqu'à 30 produits, commandes WhatsApp ou Mobile Money, tableau de bord simple, 2 séries de modifications.
+- Paiement en 2 fois : 50 % pour démarrer, le reste à la livraison.
+
+## Pour qui
+
+Commerçants, boutiques de mode et de beauté, associations, écoles, organisateurs d'événements, créateurs de contenu et PME du Burkina Faso, de Côte d'Ivoire, du Mali, du Sénégal, du Niger, du Togo et du Bénin. Tout se fait à distance, sur WhatsApp.
+
+## Réalisations
+
+- Kaïs POS (https://kaispos.pixelpub.online) : logiciel de caisse et de stock pour boutiques et supermarchés.
+- AgroMina (https://agrominasn.com) : boutique en ligne de produits locaux au Sénégal.
+- FlashDépôt (https://depot.pixelpub.online) : suivi des dépôts Orange Money et Moov Money des agents.
+
+## Contact
+
+- Site : https://pixelpub.online/
+- WhatsApp : +226 67 60 85 99
+- Ville : Ouagadougou, Burkina Faso
