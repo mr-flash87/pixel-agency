@@ -102,6 +102,10 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .fl em{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;font-style:normal;font-weight:900}
 .fl small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
 .fl b{font-weight:800}
+.fl{animation:flt 4.8s ease-in-out infinite;will-change:translate}
+.f2{animation-delay:-1.6s}.f3{animation-delay:-3.2s}
+@keyframes flt{50%{translate:0 -10px}}
+@media(max-width:900px){.fl{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,22,22,.96)}.f3{background:#fff}}
 .f1{left:-6%;top:22%}.f1 em{background:#16a34a}
 .f2{right:-3%;top:46%}.f2 em{background:var(--red)}
 .f3{left:2%;bottom:12%;background:#fff;color:#0A0A0A}.f3 small{color:#555}.f3 em{background:#0A0A0A;color:#fff}
@@ -121,9 +125,9 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 <svg class="bigc a" viewBox="0 0 60 80" data-d="-40" aria-hidden="true"><use href="#chv"/></svg>
 <svg class="bigc b" viewBox="0 0 60 80" data-d="50" aria-hidden="true"><use href="#chv"/></svg>
 <img class="ph" src="img/femme.webp" alt="Une cliente sourit en regardant son téléphone" width="1100" height="964">
-<div class="fl f1" data-d="-70"><em>✓</em><div><small>Nouvelle commande</small><b>25 000 FCFA reçus</b></div></div>
-<div class="fl f2" data-d="60"><em>&gt;&lt;</em><div><small>Ton site</small><b>est en ligne !</b></div></div>
-<div class="fl f3" data-d="-40"><em>💬</em><div><small>WhatsApp</small><b>« Je veux commander »</b></div></div>
+<div class="fl f1"><em>✓</em><div><small>Nouvelle commande</small><b>25 000 FCFA reçus</b></div></div>
+<div class="fl f2"><em>&gt;&lt;</em><div><small>Ton site</small><b>est en ligne !</b></div></div>
+<div class="fl f3"><em>💬</em><div><small>WhatsApp</small><b>« Je veux commander »</b></div></div>
 </div>
 </div></header>
 
@@ -426,7 +430,6 @@ tl.from('#intro .ch svg',{xPercent:i=>i?300:-300,opacity:0,duration:.7,ease:'bac
 .from('.vis .ph',{yPercent:30,opacity:0,duration:1.1,ease:'expo.out'},'-=.95')
 .from('.vis .bigc',{scale:0,rotate:-90,duration:.8,ease:'back.out(2)',stagger:.1},'-=.8')
 .from('.vis .fl',{scale:.4,y:30,opacity:0,duration:.7,ease:'back.out(2.2)',stagger:.12},'-=.6');
-gsap.to('.fl',{y:'+=12',duration:2.4,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.4,delay:3.4});
 // hero parallax on scroll
 $$('[data-d]').forEach(el=>gsap.to(el,{y:()=>+el.dataset.d*2.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}));
 gsap.to('#h1',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
@@ -464,8 +467,7 @@ if(fine){document.documentElement.classList.add('fine');const c=$('#cur'),r=$('#
 addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;c.style.left=x+'px';c.style.top=y+'px'});
 const loop=()=>{rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)};loop();
 $$('a,summary,.pc').forEach(el=>{el.addEventListener('pointerenter',()=>r.classList.add('big'));el.addEventListener('pointerleave',()=>r.classList.remove('big'))});
-$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-q.left-q.width/2)*.25}px,${(e.clientY-q.top-q.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
-$('#vis').addEventListener('pointermove',e=>{const q=e.currentTarget.getBoundingClientRect(),a=(e.clientX-q.left)/q.width-.5,b=(e.clientY-q.top)/q.height-.5;$$('.vis .fl').forEach((f,i)=>{f.style.translate=`${a*(i+1)*14}px ${b*(i+1)*12}px`})})}
+$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-q.left-q.width/2)*.25}px,${(e.clientY-q.top-q.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});}
 }
 </script>
 </body>
