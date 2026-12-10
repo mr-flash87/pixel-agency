@@ -121,6 +121,20 @@ footer a{color:var(--ink2)}footer a:hover{text-decoration:underline}
 footer img{height:40px;width:auto;margin-bottom:12px}
 .wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .25s}
 .wa:hover{transform:scale(1.06)}
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#f4f4f1 0%,#e9eee5 100%);min-height:520px;display:flex;flex-direction:column}
+.pc:nth-child(2){background:linear-gradient(180deg,#eef5ea 0%,#d9ebd0 100%)}
+.pc .tx{padding:34px 28px 0}
+.pc .k{font-size:14px;font-weight:600;color:var(--g)}
+.pc h3{font-size:clamp(24px,2.3vw,30px);margin-top:6px}
+.pc p{color:var(--ink2);font-size:15.5px;margin-top:8px}
+.pc .im{flex:1;position:relative;min-height:280px}
+.pc .im img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im img{transform:translateX(-50%) scale(1.03)}
+.pc .im.w img{height:auto;width:var(--w,118%)}
+.tile.brand .im img.person{width:auto;height:100%;max-height:330px;object-fit:contain;align-self:end}
+.tile.brand .im{align-items:end}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -132,6 +146,7 @@ footer img{height:40px;width:auto;margin-bottom:12px}
  .cmp-wrap{grid-template-columns:1fr;gap:36px}
  .feats{grid-template-columns:1fr 1fr}
  .visit{grid-template-columns:1fr}
+ .ppl{grid-template-columns:1fr}.pc{min-height:480px}
  .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media(max-width:560px){
@@ -194,7 +209,7 @@ footer img{height:40px;width:auto;margin-bottom:12px}
      <div class="tx"><h3>Formations</h3><p>Informatique de base, bureautique, maintenance.</p><div class="from">À partir de <b>10 000 F</b></div>
       <div class="acts"><a class="pill sm" href="https://wa.me/22667608599?text=Bonjour%2C%20je%20veux%20m%27inscrire%20%C3%A0%20une%20formation" target="_blank" rel="noopener">S'inscrire</a></div>
       <div class="chips"><span>Débutants bienvenus</span><span>Petits groupes</span><span>Pratique</span></div></div>
-     <div class="im"><img src="img/mark.png" alt="" loading="lazy"></div>
+     <div class="im"><img class="person" src="img/homme.webp" alt="Un étudiant qui réfléchit" loading="lazy"></div>
     </article>
    </div>
   </div>
@@ -217,6 +232,17 @@ footer img{height:40px;width:auto;margin-bottom:12px}
   </div>
  </section>
 
+
+ <section class="sec">
+  <div class="wide">
+   <div class="hd rv"><h2>Pour toute la famille.</h2><p>Étudiant, commerçant ou parent : on prend le temps d'expliquer, en mots simples.</p></div>
+   <div class="ppl">
+    <article class="pc rv"><div class="tx"><div class="k">Les jeunes</div><h3>Toujours connectés.</h3><p>Écran fissuré, batterie qui lâche, nouvel accessoire : on règle ça vite.</p></div><div class="im w"><img src="img/gars.webp" alt="Deux jeunes souriants qui regardent leurs téléphones" loading="lazy"></div></article>
+    <article class="pc rv d1"><div class="tx"><div class="k">Les pros</div><h3>Jamais sans téléphone.</h3><p>Ton téléphone, c'est ton outil de travail. On le répare pendant que tu attends.</p></div><div class="im w" style="--w:100%"><img src="img/tel.webp" alt="Une femme souriante au téléphone" loading="lazy"></div></article>
+    <article class="pc rv d2"><div class="tx"><div class="k">Les parents</div><h3>Simple et rassurant.</h3><p>On montre comment utiliser WhatsApp, l'appareil photo ou Orange Money.</p></div><div class="im"><img src="img/papa.webp" alt="Un homme âgé souriant, pouce levé" loading="lazy"></div></article>
+   </div>
+  </div>
+ </section>
  <section class="sec">
   <div class="wide">
    <div class="hd rv"><h2>Pourquoi nous faire confiance.</h2></div>
