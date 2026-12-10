@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Phone Ouaga · Démo pack Starter · Pixel Agency</title>
+<meta name="description" content="Exemple de page pro réalisée avec le pack Starter de Pixel Agency : boutique de téléphones fictive à Ouagadougou.">
+<meta name="theme-color" content="#4A1495">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:IN;src:url(fonts/in-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/in-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/in-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/in-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/in-700i.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:IN;src:url(fonts/in-800i.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+:root{--v:#6B21C8;--v2:#9B4DF0;--vd:#4A1495;--vx:#2E0B63;--lav:#F1E9FC;--lav2:#E2D2F8;--beige:#F4EEE8;--ink:#24123F;--mute:#6C6479;--line:#E7E0EF;--g:linear-gradient(135deg,#5A17B5 0%,#7B2BDB 55%,#A35BF2 100%)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font-family:IN,system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+body.lock{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--v);color:#fff}
+.loader{position:fixed;inset:0;z-index:200;background:var(--g);display:grid;place-items:center}
+.loader .mono{font-weight:800;font-size:clamp(64px,13vw,130px);color:#fff;letter-spacing:-.04em;line-height:1}
+.loader .mono span{display:inline-block;background:#fff;color:var(--v);font-style:italic;padding:0 .12em;margin-left:.08em}
+.loader .bar{position:absolute;left:50%;bottom:16%;width:160px;height:3px;background:rgba(255,255,255,.25);transform:translateX(-50%);overflow:hidden}
+.loader .bar i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.progress{position:fixed;left:0;top:0;height:3px;z-index:120;background:var(--v2);transform:scaleX(0);transform-origin:left;width:100%}
+.demo{background:var(--vx);color:#E5D8F7;font-size:13px;text-align:center;padding:9px 14px}
+.demo b{color:#fff;background:var(--v);font-style:italic;padding:1px 6px}.demo a{color:#fff;font-weight:700}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .4s}
+header.solid{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(74,20,149,.06)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .m{width:40px;height:40px;background:var(--g);border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-style:italic;font-size:19px;flex:none;box-shadow:0 8px 18px rgba(107,33,200,.3)}
+.brand b{display:block;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--vd);line-height:1.05}
+.brand small{display:block;font-size:11.5px;color:var(--mute);font-weight:500}
+.links{display:flex;gap:2px}
+.links a{position:relative;text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;color:var(--mute)}
+.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:3px;background:var(--v);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.links a:hover,.links a.on{color:var(--vd)}.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--vd)}
+h1{font-size:clamp(42px,6.6vw,86px)}
+h2{font-size:clamp(32px,4.6vw,58px)}
+h3{font-size:clamp(20px,1.9vw,23px);letter-spacing:-.02em}
+p{color:var(--mute)}
+.lead{font-size:clamp(16.5px,1.45vw,18.5px);max-width:50ch}
+.lbl{position:relative;display:inline-block;background:var(--g);color:#fff;font-style:italic;font-weight:800;padding:.02em .3em .06em;margin-left:.42em;line-height:1.08;letter-spacing:-.02em}
+.lbl::before{content:"";position:absolute;left:-.42em;top:0;bottom:0;width:.24em;background:var(--vd)}
+.lbl.lw{background:#fff;color:var(--v)}.lbl.lw::before{background:#fff}
+.hl{background:var(--v);color:#fff;padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eye{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--v);margin-bottom:14px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.w>span{display:inline-block}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;padding:14px 24px;border-radius:4px;border:0;background:var(--v);color:#fff;overflow:hidden;isolation:isolate;cursor:pointer;transition:color .35s;box-shadow:0 10px 24px rgba(107,33,200,.25)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--vx);transform:translateX(-101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before{transform:none}
+.btn .ar{transition:transform .35s}.btn:hover .ar{transform:translateX(4px)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid #CFC5DD;border-top:4px solid var(--v);box-shadow:none;padding:11px 22px;font-weight:500}.btn.line::before{background:var(--lav)}
+.btn.white{background:#fff;color:var(--vd);box-shadow:none}.btn.white::before{background:var(--lav2)}
+.btn.wa{background:#25D366;box-shadow:0 10px 24px rgba(37,211,102,.3)}.btn.wa::before{background:#128C3E}
+.nav .btn{padding:11px 18px;font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,18px)}
+.sec{padding-block:clamp(64px,8.5vw,110px)}
+/* hero */
+.hero{padding-block:clamp(30px,4vw,54px) clamp(56px,7vw,90px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero-vis{position:relative;margin-top:clamp(30px,4vw,48px);border-radius:26px;background:var(--g);height:clamp(300px,36vw,460px);overflow:visible}
+.hero-vis .bgword{position:absolute;inset:0;overflow:hidden;border-radius:26px}
+.hero-vis .bgword span{position:absolute;left:4%;top:8%;font-weight:800;font-style:italic;font-size:clamp(70px,13vw,190px);letter-spacing:-.05em;color:rgba(255,255,255,.1);white-space:nowrap;line-height:1}
+.hero-vis .bgword i{position:absolute;right:-60px;bottom:-90px;width:300px;height:300px;border-radius:44px;background:rgba(255,255,255,.08);transform:rotate(18deg)}
+.hero-vis img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:118%;width:auto;max-width:none;filter:drop-shadow(0 30px 40px rgba(30,6,70,.35))}
+.chip{position:absolute;z-index:2;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px rgba(30,6,70,.22);display:flex;align-items:center;gap:12px}
+.chip .i{width:40px;height:40px;border-radius:10px;background:var(--lav);display:grid;place-items:center;font-size:20px;flex:none}
+.chip b{display:block;font-weight:800;color:var(--vd);font-size:15px;line-height:1.2}.chip span{font-size:12.5px;color:var(--mute)}
+.c1{left:4%;top:18%}.c2{right:4%;bottom:14%}
+.float{animation:flt 5.5s ease-in-out infinite}.c2.float{animation-delay:-2.7s}
+@keyframes flt{50%{translate:0 -10px}}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(18px,4vw,46px)}
+.stats>div{border-left:4px solid var(--v);padding-left:14px}
+.stats b{display:block;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1;color:var(--vd);letter-spacing:-.03em}
+.stats b span{font-size:inherit;color:inherit}
+.stats>div>span{font-size:13px;color:var(--mute)}
+.mq{background:var(--vx);color:#fff;overflow:hidden;padding:18px 0}
+.mq .t{display:flex;width:max-content;gap:34px;animation:mq 26s linear infinite;font-weight:800;font-style:italic;font-size:clamp(22px,2.8vw,34px);letter-spacing:-.02em;white-space:nowrap}
+.mq .t span{display:flex;align-items:center;gap:34px}.mq .t span::after{content:"";width:11px;height:11px;background:var(--v2);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{position:relative;border-radius:18px;padding:26px 24px;background:var(--lav);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card .n{position:absolute;right:18px;top:12px;font-weight:800;font-size:44px;letter-spacing:-.04em;color:rgba(107,33,200,.12)}
+.card h3{margin-top:18px}
+.ico{width:54px;height:54px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 18px rgba(74,20,149,.08);transition:transform .45s}
+.card p{margin:8px 0 0;font-size:15px}
+.price{margin-top:16px;font-size:14px;color:var(--mute)}
+.price b{display:inline-block;background:var(--v);color:#fff;font-style:italic;padding:2px 8px;margin-left:4px}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(74,20,149,.14)}
+.card:hover .ico{transform:rotate(-10deg) scale(1.08)}
+.card.feat{background:var(--g)}.card.feat h3{color:#fff}.card.feat p,.card.feat .price{color:#EBDDFB}.card.feat .n{color:rgba(255,255,255,.18)}.card.feat .price b{background:#fff;color:var(--v)}
+.note{display:inline-block;margin-top:18px;font-size:14px;color:var(--ink)}
+/* steps */
+.how{background:var(--beige);border-radius:26px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.how .ph{position:relative;aspect-ratio:1/1.02;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#EADCCD,#D9C3AE)}
+.how .ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:none}
+.steps{display:grid;gap:14px;margin-top:28px;counter-reset:s}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px 20px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--g);color:#fff;font-weight:800;font-style:italic;font-size:19px;border-radius:10px}
+.step b{display:block;color:var(--vd);font-weight:800;font-size:17px}.step p{margin:2px 0 0;font-size:14.5px}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.rev{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 24px 0;overflow:hidden;isolation:isolate}
+.rev::before{content:"";position:absolute;left:0;bottom:0;width:190px;height:66%;background:var(--g);border-radius:0 22px 0 0;z-index:-1}
+.rev img{width:170px;height:200px;object-fit:contain;object-position:bottom center;align-self:end}
+.rev img.cov{object-fit:cover;object-position:40% top}
+.rev .tx{padding-bottom:24px}
+.stars{color:#F5B301;letter-spacing:2px;font-size:15px}
+.rev q{display:block;quotes:none;color:var(--ink);font-size:16.5px;font-weight:500;margin:8px 0 12px;line-height:1.5}
+.rev b{color:var(--vd);font-weight:800}.rev small{display:block;color:var(--mute);font-size:13px}
+/* contact */
+.band{position:relative;overflow:hidden;background:var(--g);border-radius:26px;padding:clamp(30px,5.5vw,68px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center;color:#fff}
+.band h2{color:#fff}.band p{color:#EBDDFB}
+.band .bg{position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:40px;background:rgba(255,255,255,.08);transform:rotate(18deg)}
+.infos{position:relative;display:grid;gap:12px}
+.inf{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 18px}
+.inf b{display:block;color:#fff;font-weight:800}.inf span{color:#EBDDFB;font-size:14.5px}
+.inf a{color:#fff;font-weight:700}
+footer{text-align:center;padding:28px 18px 96px;font-size:13.5px;color:var(--mute)}
+footer a{color:var(--vd);font-weight:700}
+.wafloat{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 14px 30px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.45)}70%,100%{box-shadow:0 14px 30px rgba(37,211,102,.45),0 0 0 14px rgba(37,211,102,0)}}
+@media(max-width:1024px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.revs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+ .links{display:none}
+ .hero-top,.how,.band{grid-template-columns:minmax(0,1fr)}
+ .hero-vis{height:300px}.hero-vis img{height:112%}
+ .how .ph{max-width:420px;width:100%;margin:0 auto}
+}
+@media(max-width:560px){
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .stats>div{padding-left:10px;border-left-width:3px}.stats b{font-size:24px}
+ .btns .btn{flex:1 1 100%}
+ .nav .btn{padding:10px 12px;font-size:13px}
+ .brand small{display:none}
+ .hero-vis{height:auto;aspect-ratio:3/2.15;border-radius:20px}.hero-vis img{height:auto;width:100%;left:0;transform:none}
+ .chip{padding:8px 10px;gap:8px;border-radius:12px}.chip .i{width:30px;height:30px;font-size:15px}.chip b{font-size:13px}.chip span{font-size:11px}
+ .c1{left:3%;top:6%}.c2{right:auto;left:3%;bottom:6%}
+ .rev{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:18px 18px 0}.rev img{width:110px;height:150px}.rev::before{width:128px}.rev q{font-size:15px}
+ .demo{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lock">
+<div class="loader" id="loader"><div class="mono">S<span>P</span></div><div class="bar"><i></i></div></div>
+<div class="progress" id="progress"></div>
+<div class="demo">✨ Ceci est une <b>page de démonstration</b> du pack Starter de Pixel Agency (20 000 F au lieu de 40 000 F). <a href="https://wa.me/22667608599?text=Bonjour%20Pixel%20Agency%2C%20je%20veux%20une%20page%20comme%20la%20d%C3%A9mo%20Starter" target="_blank" rel="noopener">Je veux la même →</a></div>
+<header id="hdr">
+ <nav class="nav">
+  <a class="brand" href="#top"><span class="m">S</span><span><b>Smart Phone Ouaga</b><small>Vente & réparation de téléphones</small></span></a>
+  <div class="links"><a href="#services">Services</a><a href="#comment">Comment ça marche</a><a href="#avis">Avis</a><a href="#contact">Contact</a></div>
+  <a class="btn wa" href="https://wa.me/22667608599?text=Bonjour%20Smart%20Phone%20Ouaga" target="_blank" rel="noopener">💬 WhatsApp</a>
+ </nav>
+</header>
+
+<main id="top">
+ <section class="wrap hero">
+  <div class="hero-top">
+   <div>
+    <span class="eye" data-a="fade">Boutique & atelier · Ouagadougou</span>
+    <h1><span data-a="split">Ton téléphone</span><br><span class="lbl" data-a="lbl">réparé en 1 heure.</span></h1>
+   </div>
+   <div>
+    <p class="lead" data-a="fade">Écran cassé, batterie fatiguée, téléphone bloqué ? On répare <span class="hl">devant toi</span>, avec des pièces de qualité et une garantie de 3 mois.</p>
+    <div class="btns" data-a="fade" style="margin-top:20px"><a class="btn" href="https://wa.me/22667608599?text=Bonjour%2C%20je%20veux%20faire%20r%C3%A9parer%20mon%20t%C3%A9l%C3%A9phone" target="_blank" rel="noopener">Demander un devis <span class="ar">→</span></a><a class="btn line" href="#services">Voir les tarifs</a></div>
+   </div>
+  </div>
+  <div class="hero-vis" data-a="img">
+   <div class="bgword"><span>Smart Phone</span><i></i></div>
+   <img src="img/gars.webp" alt="Deux clients contents avec leurs téléphones réparés" fetchpriority="high">
+   <div class="chip c1 float"><div class="i">⚡</div><div><b>Réparé en 1 h</b><span>Pour la plupart des pannes</span></div></div>
+   <div class="chip c2 float"><div class="i">🛡️</div><div><b>Garantie 3 mois</b><span>Sur toutes les pièces</span></div></div>
+  </div>
+  <div class="stats" data-a="fade" style="margin-top:34px"><div><b><span data-count="1">1</span> h</b><span>en moyenne</span></div><div><b><span data-count="3">3</span> mois</b><span>de garantie</span></div><div><b><span data-count="7">7</span>/7</b><span>sur WhatsApp</span></div></div>
+ </section>
+
+ <div class="mq" aria-hidden="true"><div class="t"><span>Écran cassé</span><span>Batterie</span><span>Déblocage</span><span>Accessoires</span><span>iPhone · Samsung · Tecno · Infinix</span><span>Écran cassé</span><span>Batterie</span><span>Déblocage</span><span>Accessoires</span><span>iPhone · Samsung · Tecno · Infinix</span></div></div>
+
+ <section class="wrap sec" id="services">
+  <div class="head"><div><span class="eye" data-a="fade">Nos services</span><h2><span data-a="split">On s'occupe</span> <span class="lbl" data-a="lbl">de tout</span></h2></div></div>
+  <div class="cards" data-a="stagger">
+   <div class="card feat"><span class="n">01</span><div class="ico">📱</div><h3>Écran cassé</h3><p>Remplacement d'écran pour toutes les grandes marques.</p><div class="price">Dès <b>10 000 F</b></div></div>
+   <div class="card"><span class="n">02</span><div class="ico">🔋</div><h3>Batterie</h3><p>Ton téléphone se décharge vite ? On change la batterie.</p><div class="price">Dès <b>7 500 F</b></div></div>
+   <div class="card"><span class="n">03</span><div class="ico">🔓</div><h3>Déblocage</h3><p>Compte oublié, logiciel bloqué, mise à jour ratée.</p><div class="price">Dès <b>5 000 F</b></div></div>
+   <div class="card"><span class="n">04</span><div class="ico">🎧</div><h3>Accessoires</h3><p>Chargeurs, écouteurs, coques et verres trempés.</p><div class="price">Dès <b>1 500 F</b></div></div>
+  </div>
+  <span class="note" data-a="fade"><span class="hl">Prix d'exemple</span> : sur ta page, on met tes vrais services et tes vrais tarifs.</span>
+ </section>
+
+ <section class="wrap" id="comment" style="padding-bottom:clamp(64px,8.5vw,110px)">
+  <div class="how">
+   <div class="ph" data-a="img"><img src="img/homme.webp" alt="Le réparateur" loading="lazy" data-par="5"></div>
+   <div>
+    <span class="eye" data-a="fade">Comment ça marche</span>
+    <h2><span data-a="split">Simple comme</span> <span class="lbl" data-a="lbl">1, 2, 3</span></h2>
+    <div class="steps" data-a="stagger">
+     <div class="step"><div><b>Tu nous écris sur WhatsApp</b><p>Envoie une photo de ton téléphone et explique la panne.</p></div></div>
+     <div class="step"><div><b>On te donne le prix</b><p>Diagnostic gratuit, prix clair avant de commencer.</p></div></div>
+     <div class="step"><div><b>Tu récupères ton téléphone</b><p>Réparé, testé devant toi et garanti 3 mois.</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap" id="avis" style="padding-bottom:clamp(64px,8.5vw,110px)">
+  <div class="head"><div><span class="eye" data-a="fade">Avis clients (exemples)</span><h2><span data-a="split">Ils nous font</span> <span class="lbl" data-a="lbl">confiance</span></h2></div></div>
+  <div class="revs" data-a="stagger">
+   <div class="rev"><img src="img/papa.webp" alt="" loading="lazy"><div class="tx"><div class="stars">★★★★★</div><q>Mon écran était complètement cassé. Une heure après, mon téléphone était comme neuf.</q><b>Monsieur K.</b><small>Client à Ouaga · avis d'exemple</small></div></div>
+   <div class="rev"><img class="cov" src="img/joie.webp" alt="" loading="lazy"><div class="tx"><div class="stars">★★★★★</div><q>Prix honnête, travail propre. Je recommande à tout le quartier !</q><b>Ousmane T.</b><small>Client à Ouaga · avis d'exemple</small></div></div>
+  </div>
+ </section>
+
+ <section class="wrap" id="contact" style="padding-bottom:clamp(40px,6vw,70px)">
+  <div class="band" data-a="img">
+   <div class="bg"></div>
+   <div style="position:relative">
+    <h2>Une panne ?<br><span class="lbl lw">Écris-nous.</span></h2>
+    <p style="max-width:44ch">On te répond vite sur WhatsApp avec un prix clair. Tu peux aussi passer directement à la boutique.</p>
+    <div class="btns"><a class="btn wa" href="https://wa.me/22667608599?text=Bonjour%20Smart%20Phone%20Ouaga" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a><a class="btn white" href="https://maps.google.com/?q=Ouagadougou" target="_blank" rel="noopener">📍 Itinéraire</a></div>
+   </div>
+   <div class="infos" data-a="stagger">
+    <div class="inf"><b>Adresse</b><span>Avenue Kwame Nkrumah, Ouagadougou (adresse fictive)</span></div>
+    <div class="inf"><b>Horaires</b><span>Lundi – Samedi : 8 h – 20 h<br>Dimanche : 10 h – 14 h</span></div>
+    <div class="inf"><b>Téléphone</b><span>+226 00 00 00 00 (fictif)</span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>Page de démonstration réalisée par <a href="https://pixelpub.online" target="_blank" rel="noopener">Pixel Agency</a> · Pack Starter : 20 000 F au lieu de 40 000 F jusqu'au 31 décembre</footer>
+
+<a class="wafloat" href="https://wa.me/22667608599?text=Bonjour%20Pixel%20Agency%2C%20je%20veux%20une%20page%20comme%20la%20d%C3%A9mo%20Starter" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7c-2.9-1.2-4.7-4.1-4.9-4.3s-1.2-1.6-1.2-3 .8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg></a>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+$$('[data-a="split"]').forEach(el=>{const f=document.createDocumentFragment();el.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.appendChild(i);f.appendChild(w)});el.textContent='';el.appendChild(f)});
+function animate(){
+ if(!hasG||reduce)return;
+ const st=(el,start='top 88%')=>({trigger:el,start,once:true});
+ $$('[data-a="split"]').forEach(el=>gsap.from($$('.w>span',el),{yPercent:115,duration:1,ease:'expo.out',stagger:.07,scrollTrigger:st(el)}));
+ $$('[data-a="lbl"]').forEach(el=>gsap.from(el,{clipPath:'inset(0 100% 0 0)',duration:1,ease:'expo.inOut',delay:.25,clearProps:'clipPath',scrollTrigger:st(el)}));
+ $$('[data-a="fade"]').forEach(el=>gsap.from(el,{y:26,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:st(el)}));
+ $$('[data-a="stagger"]').forEach(el=>gsap.from(el.children,{y:56,autoAlpha:0,duration:.95,ease:'power3.out',stagger:.11,clearProps:'transform,opacity,visibility',scrollTrigger:st(el)}));
+ $$('[data-a="img"]').forEach(el=>gsap.from(el,{clipPath:'inset(10% 10% 10% 10% round 26px)',autoAlpha:0,y:40,duration:1.3,ease:'expo.out',clearProps:'clipPath,transform',scrollTrigger:st(el)}));
+ const hi=$('.hero-vis img');gsap.from(hi,{yPercent:30,autoAlpha:0,duration:1.4,ease:'expo.out',delay:.5});
+ gsap.to('.hero-vis .bgword span',{xPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero-vis',start:'top bottom',end:'bottom top',scrub:true}});
+ $$('.chip').forEach((c,i)=>gsap.from(c,{scale:.6,autoAlpha:0,duration:.9,ease:'back.out(1.8)',delay:1+i*.2,clearProps:'transform,opacity,visibility'}));
+ $$('[data-par]').forEach(img=>{const a=+img.dataset.par;gsap.fromTo(img,{yPercent:a},{yPercent:-a,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}})});
+ $$('[data-count]').forEach(c=>{const o={v:0};gsap.to(o,{v:+c.dataset.count,duration:1.6,ease:'power2.out',onStart:()=>c.textContent='0',onUpdate:()=>c.textContent=Math.round(o.v),scrollTrigger:st(c,'top 95%')})});
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches)$$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.15,y:(e.clientY-r.top-r.height/2)*.25,duration:.4})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
+}
+const hdr=$('#hdr'),prog=$('#progress'),secs=['services','comment','avis','contact'];
+addEventListener('scroll',()=>{hdr.classList.toggle('solid',scrollY>10);const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+ let cur='';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});$$('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+if(hasG&&!reduce){
+ gsap.timeline()
+  .from('#loader .mono',{y:30,autoAlpha:0,duration:.6,ease:'power3.out'})
+  .to('#loader .bar i',{scaleX:1,duration:.8,ease:'power2.inOut'},'-=.2')
+  .to('#loader .mono',{y:-30,autoAlpha:0,duration:.45,ease:'power2.in'})
+  .add(animate)
+  .to('#loader',{yPercent:-100,duration:.85,ease:'expo.inOut',onComplete:()=>{$('#loader').remove();document.body.classList.remove('lock')}},'-=.1');
+}else{$('#loader').remove();document.body.classList.remove('lock')}
+</script>
+</body>
+</html>
